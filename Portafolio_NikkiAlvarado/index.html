@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Portafolio | Nikki Alvarado</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Iconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Escenario Principal Orbitario -->
+    <main class="portfolio-wrapper">
+        
+        <!-- Foto Central -->
+        <div class="center-profile">
+            <img src="unnamed.jpg" alt="Nikki Alvarado">
+        </div>
+
+        <!-- Anillo Giratorio de Iconos -->
+        <div class="orbit-ring">
+            
+            <!-- Botón 1: Sobre Mí -->
+            <a href="#sobre-mi" class="orbit-item item-1" title="Sobre Mí">
+                <div class="icon-inner"><i class="fa-solid fa-user"></i></div>
+            </a>
+
+            <!-- Botón 2: Experiencia -->
+            <a href="#experiencia" class="orbit-item item-2" title="Experiencia">
+                <div class="icon-inner"><i class="fa-solid fa-graduation-cap"></i></div>
+            </a>
+
+            <!-- Botón 3: Proyectos -->
+            <a href="#proyectos" class="orbit-item item-3" title="Proyectos">
+                <div class="icon-inner"><i class="fa-solid fa-code"></i></div>
+            </a>
+
+            <!-- Botón 4: Contacto -->
+            <a href="#contacto" class="orbit-item item-4" title="Contacto">
+                <div class="icon-inner"><i class="fa-solid fa-envelope"></i></div>
+            </a>
+
+            <!-- Botón 5: GitHub -->
+            <a href="https://github.com/nikalvarado-debug" target="_blank" class="orbit-item item-5" title="GitHub">
+                <div class="icon-inner"><i class="fa-brands fa-github"></i></div>
+            </a>
+
+            <!-- Botón 6: Python / Certificación -->
+            <a href="#experiencia" class="orbit-item item-6" title="Certificaciones">
+                <div class="icon-inner"><i class="fa-brands fa-python"></i></div>
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- RECUADROS INFORMATIVOS (MODALES) -->
+
+    <!-- Recuadro: Sobre Mí -->
+    <div id="sobre-mi" class="modal-overlay">
+        <div class="modal-card">
+            <a href="#" class="close-btn">&times;</a>
+            <h2>Hola, soy <span>Nikki Alvarado</span></h2>
+            <p class="subtitle">Estudiante de Ingeniería Informática</p>
+            <p>Soy una estudiante apasionada por aprender nuevas tecnologías y enfrentar nuevos retos. Bienvenido a mi espacio personal.</p>
+        </div>
+    </div>
+
+    <!-- Recuadro: Experiencia -->
+    <div id="experiencia" class="modal-overlay">
+        <div class="modal-card">
+            <a href="#" class="close-btn">&times;</a>
+            <h2>Mi Experiencia</h2>
+            <div class="info-block">
+                <h3>Estudiante de Ingeniería Informática</h3>
+                <h4>DuocUC | 2025 - Actualidad</h4>
+                <p>He cursado ramos como Base de Datos y Cloud Computing con excelentes notas. Certificada en PCEP - Entry-level Python Programmer.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recuadro: Proyectos -->
+    <div id="proyectos" class="modal-overlay">
+        <div class="modal-card">
+            <a href="#" class="close-btn">&times;</a>
+            <h2>Mis Proyectos</h2>
+            <div class="info-block">
+                <h3>NexusVault</h3>
+                <p>Proyecto creado para una tienda de accesorios de videojuegos. Se construyeron 10 microservicios utilizando Spring Boot, Mockito, Docker, entre otros.</p>
+                <a href="https://github.com/nikalvarado-debug" target="_blank" class="btn">Ver Repositorio</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recuadro: Contacto -->
+    <div id="contacto" class="modal-overlay">
+        <div class="modal-card">
+            <a href="#" class="close-btn">&times;</a>
+            <h2>Contacto</h2>
+            <p>¿Tienes algún proyecto en mente o quieres saludar? ¡Escríbeme!</p>
+            <div class="contact-links">
+                <p>📧 <strong>Email:</strong> nik.alvarado@duocuc.cl</p>
+                <p>🐙 <strong>GitHub:</strong> github.com/nikalvarado-debug</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html> 
