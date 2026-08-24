@@ -1,11 +1,12 @@
 /* --- Variables e Importaciones --- */
 :root {
-    --primary-color: #960000;
-    --accent-pink: #f4b4bb;
-    --dark-bg: #140708;
-    --card-bg: #fcf0f1;
-    --text-dark: #2b0000;
-    --circle-size: 380px; /* Tamaño del radio de giro */
+    --primary-color: #8a2be2;    /* Tono oscuro para textos y bordes para contraste */
+    --accent-pink: #b44f66;       /* Color vino para las esferas de los íconos */
+    --icon-symbol: #ffd1dc;      /* Color pastel para el símbolo del ícono */
+    --dark-bg: #fbe4e8;          /* FONDO PASTEL PINK */
+    --card-bg: #fff5f7;          /* Fondo suave para las tarjetas modales */
+    --text-dark: #3a1c22;        /* Texto oscuro legible */
+    --circle-size: 460px;
 }
 
 * {
@@ -18,11 +19,36 @@ body {
     font-family: 'Segoe UI', Roboto, sans-serif;
     background-color: var(--dark-bg);
     color: var(--text-dark);
-    height: 100vh;
+    min-height: 100vh;
     overflow: hidden;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+}
+
+/* --- Título Principal --- */
+.main-header {
+    text-align: center;
+    position: absolute;
+    top: 4vh;
+    z-index: 20;
+}
+
+.main-header h1 {
+    color: #b44f66; /* Tono vino oscuro para máximo contraste sobre pastel pink */
+    font-size: 2.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(92, 29, 40, 0.15);
+}
+
+.main-header p {
+    color: #8c3a4a;
+    font-size: 1.1rem;
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+    font-weight: 600;
 }
 
 /* --- Contenedor Principal --- */
@@ -33,18 +59,19 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 45px;
 }
 
 /* --- Imagen Central --- */
 .center-profile {
     position: absolute;
-    width: 170px;
-    height: 170px;
+    width: 280px;
+    height: 280px;
     border-radius: 50%;
-    border: 5px solid var(--accent-pink);
+    border: 5px solid #d48a97;
     overflow: hidden;
     z-index: 10;
-    box-shadow: 0 0 25px rgba(244, 180, 187, 0.4);
+    box-shadow: 0 0 35px rgba(180, 80, 100, 0.25);
 }
 
 .center-profile img {
@@ -56,41 +83,42 @@ body {
 /* --- Anillo Orbitario --- */
 .orbit-ring {
     position: absolute;
-    width: 100%;
-    height: 100%;
+    width: 115%;
+    height: 115%;
     border-radius: 50%;
-    animation: spin 25s linear infinite;
+    animation: spin 50s linear infinite; /* Velocidad suave */
 }
 
-/* Pausar rotación al pasar el cursor sobre la pantalla */
+/* Pausar rotación al pasar el cursor */
 .portfolio-wrapper:hover .orbit-ring,
 .portfolio-wrapper:hover .icon-inner {
     animation-play-state: paused;
 }
 
-/* --- Posicionamiento de los Iconos Alrededor del Círculo --- */
+/* --- Íconos --- */
 .orbit-item {
     position: absolute;
-    width: 65px;
-    height: 65px;
+    width: 105px;
+    height: 105px;
     background-color: var(--accent-pink);
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
     text-decoration: none;
-    color: var(--text-dark);
-    font-size: 1.5rem;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    transition: transform 0.3s ease, background 0.3s ease;
+    color: var(--icon-symbol);
+    font-size: 2.7rem;
+    box-shadow: 0 6px 18px rgba(92, 29, 40, 0.2);
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
 }
 
 .orbit-item:hover {
     background-color: #ffffff;
-    transform: scale(1.15) !important;
+    color: #5c1d28;
+    transform: translate(-50%, -50%) scale(1.22) !important;
 }
 
-/* Distribución geométrica de los 6 botones */
+/* Distribución geométrica */
 .item-1 { top: 0%; left: 50%; transform: translate(-50%, -50%); }
 .item-2 { top: 25%; left: 93.3%; transform: translate(-50%, -50%); }
 .item-3 { top: 75%; left: 93.3%; transform: translate(-50%, -50%); }
@@ -98,15 +126,17 @@ body {
 .item-5 { top: 75%; left: 6.7%; transform: translate(-50%, -50%); }
 .item-6 { top: 25%; left: 6.7%; transform: translate(-50%, -50%); }
 
-/* Contrarrotación para mantener los iconos derechos durante el giro */
+/* Contrarrotación */
 .icon-inner {
-    animation: counter-spin 25s linear infinite;
+    animation: counter-spin 50s linear infinite;
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
+    height: 100%;
 }
 
-/* --- Animaciones Keyframes --- */
+/* --- Keyframes --- */
 @keyframes spin {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
@@ -117,15 +147,15 @@ body {
     to { transform: rotate(-360deg); }
 }
 
-/* --- Ventanas Emergentes / Modales (Mecanismo CSS :target) --- */
+/* --- Modales --- */
 .modal-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(5px);
+    background: rgba(60, 20, 30, 0.5);
+    backdrop-filter: blur(6px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -135,7 +165,6 @@ body {
     z-index: 100;
 }
 
-/* Muestra la ventana emergente activa */
 .modal-overlay:target {
     opacity: 1;
     pointer-events: auto;
@@ -144,27 +173,27 @@ body {
 .modal-card {
     background: var(--card-bg);
     width: 90%;
-    max-width: 480px;
-    padding: 30px;
-    border-radius: 15px;
+    max-width: 520px;
+    padding: 35px;
+    border-radius: 18px;
     position: relative;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-    border-left: 6px solid var(--primary-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-left: 6px solid #5c1d28;
 }
 
 .close-btn {
     position: absolute;
     top: 15px;
     right: 20px;
-    font-size: 1.8rem;
-    color: var(--primary-color);
+    font-size: 2rem;
+    color: #5c1d28;
     text-decoration: none;
     font-weight: bold;
 }
 
 .modal-card h2 {
-    color: var(--primary-color);
-    margin-bottom: 10px;
+    color: #5c1d28;
+    margin-bottom: 8px;
 }
 
 .modal-card h2 span {
@@ -173,8 +202,9 @@ body {
 
 .subtitle {
     font-weight: 600;
-    color: #666;
+    color: #6a4a50;
     margin-bottom: 15px;
+    font-size: 0.95rem;
 }
 
 .info-block {
@@ -182,7 +212,7 @@ body {
 }
 
 .info-block h4 {
-    color: #777;
+    color: #8a6a70;
     font-size: 0.9rem;
     margin-bottom: 8px;
 }
@@ -195,26 +225,34 @@ body {
 .btn {
     display: inline-block;
     margin-top: 15px;
-    padding: 8px 16px;
-    background: var(--primary-color);
+    padding: 10px 20px;
+    background: #5c1d28;
     color: white;
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 6px;
     font-weight: bold;
+    transition: background 0.2s ease;
 }
 
-/* Responsive para pantallas pequeñas */
-@media (max-width: 500px) {
+.btn:hover {
+    background: #8a2e3f;
+}
+
+/* Responsivo para celulares */
+@media (max-width: 600px) {
+    .main-header h1 {
+        font-size: 2rem;
+    }
     :root {
-        --circle-size: 290px;
+        --circle-size: 300px;
     }
     .center-profile {
-        width: 120px;
-        height: 120px;
+        width: 160px;
+        height: 160px;
     }
     .orbit-item {
-        width: 50px;
-        height: 50px;
-        font-size: 1.1rem;
+        width: 75px;
+        height: 75px;
+        font-size: 1.8rem;
     }
 }
